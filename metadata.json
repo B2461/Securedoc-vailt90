@@ -1,0 +1,5 @@
+{
+  "name": "SecureDoc Vault",
+  "description": "A highly secure, offline-capable document vault with password protection, pinning, and data export features.",
+  "requestFramePermissions": []
+}

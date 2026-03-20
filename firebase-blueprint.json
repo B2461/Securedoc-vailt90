@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Document": {
+      "title": "Document",
+      "description": "A stored text document with metadata and multiple images.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the document." },
+        "content": { "type": "string", "description": "The full text content." },
+        "category": { "type": "string", "description": "User-defined category." },
+        "imageUrls": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "List of Base64 encoded images." 
+        },
+        "isPinned": { "type": "boolean", "description": "Whether the document is pinned." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "userId": { "type": "string", "description": "Owner UID." }
+      },
+      "required": ["title", "content", "userId", "createdAt"]
+    },
+    "UserSetting": {
+      "title": "UserSetting",
+      "description": "User specific settings like vault password.",
+      "type": "object",
+      "properties": {
+        "vaultPassword": { "type": "string", "description": "Hashed or plain vault password." },
+        "autoLockMinutes": { "type": "number", "description": "Minutes before auto-locking." },
+        "theme": { "type": "string", "enum": ["light", "dark"], "description": "UI theme." },
+        "userId": { "type": "string", "description": "UID of the owner." }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "documents/{docId}": {
+      "schema": "Document",
+      "description": "User documents collection."
+    },
+    "userSettings/{userId}": {
+      "schema": "UserSetting",
+      "description": "User settings collection."
+    }
+  }
+}
